@@ -1,35 +1,30 @@
-name: Asitha MD Bot
+name: Node.js CI/CD Workflow
 
 on:
   push:
     branches:
       - main
-  workflow_dispatch:
-  schedule:
-    # Auto Restart every 5 hours
-    - cron: '0 */5 * * *'
+  pull_request:
+    branches:
+      - main
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
     timeout-minutes: 350 # Stop before 6 hours limit
-
+        node-version: [22.x]
+        
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v3
 
     - name: Set up Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v3
       with:
-        node-version: 22.x
-        cache: 'npm'
+        node-version: ${{ matrix.node-version }}
 
     - name: Install dependencies
-      run: npm ci
+      run: npm install
 
-    - name: Start Bot
-      env:
-        SESSION_ID: ${{ 971f2f9cbded3282 }}
-        PREFIX: .
-        OWNER_NUMBER: ${{ +94713158274 }}
+    - name: Start application
       run: npm start
