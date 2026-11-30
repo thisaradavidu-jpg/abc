@@ -29,7 +29,7 @@ jobs:
 
     - name: Start Bot
       env:
-        SESSION_ID: ${{ 𝙰𝚂𝙸𝚃𝙷𝙰-𝙼𝙳=971f2f9cbded3282 }}
+        SESSION_ID: ${{ 971f2f9cbded3282 }}
         PREFIX: .
         OWNER_NUMBER: ${{ +94713158274 }}
       run: npm start
